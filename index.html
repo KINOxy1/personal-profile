@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
   <title>Personal space</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="config.js?v=7" defer></script>
   <script src="app.js?v=2" defer></script>
 </head>
@@ -17,7 +17,13 @@
   </button>
   <main id="profile" hidden>
     <h1 id="name"></h1>
-    <div id="avatar" class="avatar" role="img" aria-label="Profile picture"></div>
+    <div class="portrait-frame">
+      <div id="avatar" class="avatar" role="img" aria-label="Profile picture"></div>
+      <span class="ornament north" aria-hidden="true">✧</span>
+      <span class="ornament south" aria-hidden="true">✧</span>
+      <span class="ornament west" aria-hidden="true">✦</span>
+      <span class="ornament east" aria-hidden="true">✦</span>
+    </div>
     <nav id="links" aria-label="Social links"></nav>
     <section id="quote-section" class="quote" hidden>
       <div class="rule"></div>
