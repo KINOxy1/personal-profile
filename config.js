@@ -1,6 +1,6 @@
 // Your details go here. Empty filenames use the dark default design.
 window.PROFILE = {
-  name: "Your Name",
+  name: "𝓴𝓲𝓷𝓸",
   avatar: "avatar.png",
   background: "background.png",
   audio: "",       // e.g. "music.mp3"
