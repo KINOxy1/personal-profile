@@ -9,6 +9,7 @@ window.PROFILE = {
   links: [
     { label: "Instagram", url: "https://www.instagram.com/kino_xy9/" },
     { label: "ShareSpot", url: "https://www.sharespotapp.com/kino_" },
-    { label: "Pinterest", url: "https://pin.it/3qvf9SmhP" }
+    { label: "Pinterest", url: "https://pin.it/3qvf9SmhP" },
+    { label: "Discord", url: "https://discord.com/users/1011672973826080808" }
   ]
 };
