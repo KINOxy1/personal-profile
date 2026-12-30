@@ -7,8 +7,8 @@ window.PROFILE = {
   quote: "",       // optional text
   author: "",      // optional quote attribution
   links: [
-    { label: "GitHub", url: "" },
-    { label: "Instagram", url: "" },
-    { label: "Discord", url: "" }
+    { label: "Instagram", url: "https://www.instagram.com/kino_xy9/" },
+    { label: "ShareSpot", url: "https://www.sharespotapp.com/kino_" },
+    { label: "Pinterest", url: "https://pin.it/3qvf9SmhP" }
   ]
 };
