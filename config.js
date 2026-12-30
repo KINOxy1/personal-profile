@@ -3,7 +3,7 @@ window.PROFILE = {
   name: "𝓴𝓲𝓷𝓸",
   avatar: "avatar.png",
   background: "background.png",
-  audio: "",       // e.g. "music.mp3"
+  audio: "music.mp3",
   quote: "",       // optional text
   author: "",      // optional quote attribution
   links: [
