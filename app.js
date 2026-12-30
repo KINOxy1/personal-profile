@@ -1,92 +1,58 @@
 const cfg = window.PROFILE;
-const byId = id => document.getElementById(id);
-const audio = byId("audio");
-byId("name").textContent = cfg.name;
-byId("bio").textContent = cfg.bio;
-byId("status").textContent = cfg.status;
-byId("avatar").textContent = Array.from(cfg.name.trim())[0] || "P";
+const el = id => document.getElementById(id);
+document.title = cfg.name;
+el("gate-name").textContent = cfg.name;
+el("name").textContent = cfg.name;
+el("avatar").textContent = Array.from(cfg.name.trim())[0] || "P";
 if (cfg.avatar) {
-  const img = new Image();
-  img.onload = () => {
-    byId("avatar").style.backgroundImage = 'url(' + JSON.stringify(img.src) + ')';
-    byId("avatar").textContent = "";
+  const image = new Image();
+  image.onload = () => {
+    el("avatar").style.backgroundImage = "url(" + JSON.stringify(image.src) + ")";
+    el("avatar").textContent = "";
   };
-  img.src = cfg.avatar;
+  image.src = cfg.avatar;
+}
+if (cfg.background) {
+  const image = new Image();
+  image.onload = () => {
+    document.querySelector(".backdrop").style.backgroundImage = "url(" + JSON.stringify(image.src) + ")";
+    document.querySelector(".backdrop").classList.add("custom");
+  };
+  image.src = cfg.background;
 }
 for (const item of cfg.links) {
-  const el = document.createElement("a");
-  el.className = "link";
-  let valid = false;
+  const link = document.createElement("a");
+  link.className = "social";
+  link.textContent = item.label;
   try {
     const url = new URL(item.url);
-    valid = ["https:", "http:"].includes(url.protocol);
-  } catch {}
-  if (valid) {
-    el.href = item.url;
-    el.target = "_blank";
-    el.rel = "noopener noreferrer";
-  } else {
-    el.classList.add("pending");
-    el.setAttribute("aria-disabled", "true");
-    el.title = "Link coming soon";
-  }
-  const icon = document.createElement("b");
-  icon.textContent = Array.from(item.label)[0] || "•";
-  const label = document.createElement("span");
-  label.textContent = item.label;
-  const arrow = document.createElement("em");
-  arrow.textContent = valid ? "↗" : "Soon";
-  el.append(icon, label, arrow);
-  byId("links").append(el);
+    if (!["https:", "http:"].includes(url.protocol)) throw new Error();
+    link.href = url.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  } catch { link.setAttribute("aria-disabled", "true"); }
+  el("links").append(link);
 }
-function updateSound() {
-  byId("sound").textContent = audio.paused ? "♪ Sound off" : "♪ Sound on";
+if (cfg.quote) {
+  el("quote").textContent = cfg.quote;
+  el("author").textContent = cfg.author || "";
+  el("quote-section").hidden = false;
 }
-async function playSound() {
+const audio = el("audio");
+async function play() {
   try { await audio.play(); } catch {}
-  updateSound();
+  el("sound").textContent = audio.paused ? "Sound off" : "Sound on";
 }
-byId("enter").addEventListener("click", () => {
-  byId("entry").hidden = true;
-  byId("profile").hidden = false;
-  byId("name").tabIndex = -1;
-  byId("name").focus({ preventScroll: true });
+el("gate").addEventListener("click", () => {
+  el("gate").hidden = true;
+  el("profile").hidden = false;
   if (cfg.audio) {
     audio.src = cfg.audio;
-    byId("sound").hidden = false;
-    playSound();
+    el("sound").hidden = false;
+    play();
   }
 });
-byId("sound").addEventListener("click", () => {
-  if (audio.paused) playSound();
-  else { audio.pause(); updateSound(); }
+el("sound").addEventListener("click", () => {
+  if (audio.paused) play();
+  else { audio.pause(); el("sound").textContent = "Sound off"; }
 });
-audio.addEventListener("error", () => {
-  byId("sound").textContent = "♪ Audio unavailable";
-});
-const canvas = byId("stars");
-const ctx = canvas.getContext("2d");
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-let stars = [], width = 0, height = 0, frame = 0;
-function resizeStars() {
-  width = innerWidth; height = innerHeight;
-  const ratio = Math.min(devicePixelRatio || 1, 2);
-  canvas.width = width * ratio; canvas.height = height * ratio;
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  stars = Array.from({length: Math.min(160, Math.floor(width * height / 8500))}, () => ({
-    x: Math.random() * width, y: Math.random() * height,
-    r: .4 + Math.random() * 1.2, phase: Math.random() * Math.PI * 2
-  }));
-}
-function drawStars(t) {
-  ctx.clearRect(0, 0, width, height);
-  for (const s of stars) {
-    const alpha = .28 + .24 * Math.sin((reduced.matches ? 0 : t * .001) + s.phase);
-    ctx.fillStyle = "rgba(207,198,255," + alpha + ")";
-    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-  }
-  frame = requestAnimationFrame(drawStars);
-}
-resizeStars();
-addEventListener("resize", resizeStars);
-requestAnimationFrame(drawStars);

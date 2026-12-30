@@ -1,10 +1,11 @@
-// Edit these values to personalize your page.
+// Your details go here. Empty filenames use the dark default design.
 window.PROFILE = {
   name: "Your Name",
-  bio: "Welcome to my little corner of the internet.",
-  status: "Online",
-  avatar: "", // e.g. "avatar.jpg"
-  audio: "", // e.g. "music.mp3" (add your own audio file)
+  avatar: "",      // e.g. "avatar.jpg"
+  background: "",  // e.g. "background.jpg"
+  audio: "",       // e.g. "music.mp3"
+  quote: "",       // optional text
+  author: "",      // optional quote attribution
   links: [
     { label: "GitHub", url: "" },
     { label: "Instagram", url: "" },

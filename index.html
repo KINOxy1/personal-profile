@@ -3,43 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b18">
-  <title>Profile · Personal space</title>
+  <meta name="theme-color" content="#090909">
+  <title>Personal space</title>
   <link rel="stylesheet" href="style.css">
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas>
-  <div class="glow" aria-hidden="true"></div>
-  <div class="shell">
-    <header><div class="brand"><span class="brand-icon">✦</span> PERSONAL SPACE</div><span class="edition">VOL. 01</span></header>
-    <main>
-      <section id="entry" class="entry">
-        <div class="orbit" aria-hidden="true"><div class="orb">✦</div></div>
-        <p class="eyebrow">A PRIVATE CORNER OF THE WEB</p>
-        <h1>Welcome in.</h1>
-        <p class="sub">Enter my space and explore my links.</p>
-        <button id="enter" class="primary">Click to enter <span>↗</span></button>
-        <p class="hint">Audio starts on entry when a track is added.</p>
-      </section>
-      <section id="profile" class="profile" hidden>
-        <div class="card">
-          <div class="cover"><span>✦</span><span>✧</span></div>
-          <div class="avatar" id="avatar">P</div>
-          <div class="details">
-            <div class="status"><i></i> <span id="status"></span></div>
-            <h1 id="name"></h1>
-            <p id="bio" class="sub"></p>
-            <div class="divider"></div>
-            <p class="eyebrow">FIND ME ON</p>
-            <div id="links"></div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer><span>✦ &nbsp; PERSONAL PROFILE</span><button id="sound" hidden>♪ Sound off</button></footer>
-  </div>
+  <div class="backdrop" aria-hidden="true"></div>
+  <button id="gate" class="gate" type="button">
+    <span id="gate-name" class="gate-name"></span>
+    <span class="gate-hint">Click to enter</span>
+  </button>
+  <main id="profile" hidden>
+    <h1 id="name"></h1>
+    <div id="avatar" class="avatar" role="img" aria-label="Profile picture"></div>
+    <nav id="links" aria-label="Social links"></nav>
+    <section id="quote-section" class="quote" hidden>
+      <div class="rule"></div>
+      <p id="quote" dir="auto"></p>
+      <small id="author"></small>
+    </section>
+    <button id="sound" class="sound" type="button" hidden>Sound on</button>
+  </main>
   <audio id="audio" loop preload="none"></audio>
 </body>
 </html>
